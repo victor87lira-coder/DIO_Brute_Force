@@ -114,10 +114,16 @@ echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
 ```
 medusa -h (ip do alvo) -U users.txt -P pass.txt -http\
 -m PAGE: '/dvwa/loguin.php'\
--m FORM: 'username= 
--m
+-m FORM: 'username= ....'\
+-m 'FAIL=Login failed' -t 6
+
 ```
 
+Com isto conseguimos ter acesso ao formulario de forma simple, este e so um ambiente de testes, existe sim formularios que tenha sistemas de mitigacao como por exemplo token csrf (é um valor único, secreto e imprevisível gerado por aplicações do lado do servidor para prevenir ataques maliciosos.), isto garante um nivel a mais de protecao existe algumas bibliotecas que ja importao obrigatoriamente os mecanismos de seguranca para o seu formulario, garantindo que nao seja vulneravel  a csrf.
+
+Colocar um Cookies obrigatoris, o loguin so vai funcionar com o  Cookies obrigatorios.
+
+E o captcha ele vai exigir a verificacao humana.
 
 #### Conclusao
 
